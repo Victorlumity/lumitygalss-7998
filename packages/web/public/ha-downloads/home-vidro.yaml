@@ -1,0 +1,574 @@
+# Vista Apartamento 401. Em um dashboard existente, substitua só a vista anterior dentro de views.
+# Para manter o URL antigo, troque path: home pelo path da sua vista original.
+views:
+  - type: sections
+    title: Apartamento 401
+    icon: mdi:home
+    max_columns: 1
+    dense_section_placement: true
+    top_margin: false
+    sections:
+      - type: grid
+        cards:
+          - type: custom:clock-weather-card
+            entity: weather.forecast_casa
+            sun_entity: sun.sun
+            locale: pt-BR
+            time_format: '24'
+            weather_icon_type: fill
+            animated_icon: true
+            hide_forecast_section: false
+            grid_options:
+              columns: 12
+          - type: horizontal-stack
+            cards:
+              - type: button
+                entity: input_button.master_off
+                name: Master OFF
+                icon: mdi:power-off
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: input_button.press
+                  target:
+                    entity_id: input_button.master_off
+                  haptic: heavy
+                hold_action:
+                  action: none
+              - type: button
+                entity: input_button.master_on
+                name: Master ON
+                icon: mdi:power
+                show_state: false
+                tap_action:
+                  action: perform-action
+                  perform_action: input_button.press
+                  target:
+                    entity_id: input_button.master_on
+                  haptic: heavy
+                hold_action:
+                  action: none
+            grid_options:
+              columns: 12
+          - type: custom:home-glass-nav
+            rooms:
+              - name: Sala de TV
+                cards:
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.quarto_switch_1
+                    name: Central Sala
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.spot_painel_switch_1
+                    name: Spot Painel
+                    icon: mdi:light-recessed
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.varanda_sala_switch_1
+                    name: Varanda Sala
+                    icon: mdi:balcony
+                  - type: custom:button-card
+                    template: luz
+                    entity: light.wled
+                    name: Led TV
+                    icon: mdi:led-strip-variant
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.arvore_de_natal_socket_1
+                    name: Arvore de Natal
+                    icon: mdi:pine-tree-variant-outline
+                  - type: tile
+                    entity: media_player.sala_de_tv_tv
+                    name: TV Sala
+                    features:
+                      - type: media-player-playback
+                    features_position: bottom
+                    grid_options:
+                      columns: 12
+                    card_mod:
+                      style:
+                        .: |
+                          ha-card {
+                            background: linear-gradient(180deg, #303030 0%, #151515 100%) !important;
+                            border: 1px solid rgba(255,255,255,0.05) !important;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+                            --tile-color: #00d2ff;
+                          }
+                          ha-tile-info {
+                            --primary-text-color: #fff;
+                            --secondary-text-color: #ccc;
+                          }
+                  - type: media-control
+                    entity: media_player.spotify_victor_emanuel
+                    grid_options:
+                      columns: 12
+                      rows: 1
+              - name: Suíte Casal
+                cards:
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.quarto_switch_3
+                    name: Central Quarto
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.banheiro_suite_switch_1
+                    name: Banheiro Suíte
+                    icon: mdi:shower-head
+                  - type: custom:button-card
+                    template: luz
+                    entity: fan.interruptor_de_ventilador_com_exaustor_wi_fi
+                    name: Ventilador Suíte
+                    icon: mdi:ceiling-fan-light
+                  - type: tile
+                    entity: media_player.un60js7200_un60js6900
+                    name: TV Suíte
+                    features:
+                      - type: media-player-playback
+                    features_position: bottom
+                    grid_options:
+                      columns: 12
+                    card_mod:
+                      style:
+                        .: |
+                          ha-card {
+                            background: linear-gradient(180deg, #303030 0%, #151515 100%) !important;
+                            border: 1px solid rgba(255,255,255,0.05) !important;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+                            --tile-color: #00d2ff;
+                          }
+                          ha-tile-info {
+                            --primary-text-color: #fff;
+                            --secondary-text-color: #ccc;
+                          }
+                  - type: tile
+                    entity: media_player.echo_pop_de_victor
+                    name: Alexa
+                    vertical: false
+                    tap_action:
+                      action: more-info
+                      entity: input_text.anuncio_alexa
+                    features:
+                      - type: media-player-volume-slider
+                    features_position: bottom
+                    grid_options:
+                      columns: 12
+                    card_mod:
+                      style:
+                        .: |
+                          ha-card {
+                            --tile-color: #00d2ff;
+                            {% set mp = 'media_player.echo_pop_de_victor' %}
+                            {% set img = state_attr(mp, 'entity_picture') %}
+                            {% if img and is_state(mp, 'playing') %}
+                              background-image:
+                                linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.8) 100%),
+                                url("{{ img }}") !important;
+                              background-size: cover !important;
+                              background-position: center !important;
+                            {% else %}
+                              background: linear-gradient(180deg, #303030 0%, #151515 100%) !important;
+                            {% endif %}
+                            border: 1px solid rgba(255,255,255,0.05) !important;
+                            box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+                          }
+                          ha-tile-info {
+                            --primary-text-color: #fff;
+                            --secondary-text-color: #ccc;
+                          }
+              - name: Hall
+                cards:
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.hall_switch_1
+                    name: Central Hall
+              - name: Cozinha
+                cards:
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.cozinha_switch_1_2
+                    name: Central Cozinha
+              - name: Banheiro Social
+                cards:
+                  - type: custom:button-card
+                    template: luz
+                    entity: switch.banheiro_social_switch_1
+                    name: Banheiro Social
+                    icon: mdi:toilet
+                  - type: picture-entity
+                    entity: camera.camera_tab
+                    show_name: false
+                    show_state: false
+                    camera_view: live
+                    grid_options:
+                      columns: 12
+                      rows: 3
+                  - type: vertical-stack
+                    cards:
+                      - type: custom:vacuum-card
+                        entity: vacuum.judite
+                        battery_entity: sensor.judite_bateria
+                        show_name: true
+                        show_status: true
+                        show_toolbar: true
+                        compact_view: false
+                      - type: horizontal-stack
+                        cards:
+                          - type: custom:button-card
+                            entity: input_select.judite_menu
+                            name: Cômodo
+                            icon: mdi:floor-plan
+                            show_state: false
+                            tap_action:
+                              action: call-service
+                              service: judite_room_clean.menu
+                              data:
+                                menu: comodos
+                            styles:
+                              card:
+                                - height: 100px
+                                - border-radius: 18px
+                                - box-shadow: none
+                                - background: |
+                                    [[[ return (entity && entity.state === 'comodos') ? '#00a99d' : '#2a2a2a'; ]]]
+                              icon:
+                                - width: 44px
+                                - color: |
+                                    [[[ return (entity && entity.state === 'comodos') ? '#ffffff' : '#00a99d'; ]]]
+                              name:
+                                - font-size: 15px
+                                - font-weight: bold
+                                - margin-top: 6px
+                          - type: custom:button-card
+                            entity: input_select.judite_menu
+                            name: Água
+                            icon: mdi:water-percent
+                            show_state: false
+                            tap_action:
+                              action: call-service
+                              service: judite_room_clean.menu
+                              data:
+                                menu: agua
+                            styles:
+                              card:
+                                - height: 100px
+                                - border-radius: 18px
+                                - box-shadow: none
+                                - background: |
+                                    [[[ return (entity && entity.state === 'agua') ? '#00a99d' : '#2a2a2a'; ]]]
+                              icon:
+                                - width: 44px
+                                - color: |
+                                    [[[ return (entity && entity.state === 'agua') ? '#ffffff' : '#00a99d'; ]]]
+                              name:
+                                - font-size: 15px
+                                - font-weight: bold
+                                - margin-top: 6px
+                          - type: custom:button-card
+                            entity: input_select.judite_menu
+                            name: Sucção
+                            icon: mdi:fan
+                            show_state: false
+                            tap_action:
+                              action: call-service
+                              service: judite_room_clean.menu
+                              data:
+                                menu: succao
+                            styles:
+                              card:
+                                - height: 100px
+                                - border-radius: 18px
+                                - box-shadow: none
+                                - background: |
+                                    [[[ return (entity && entity.state === 'succao') ? '#00a99d' : '#2a2a2a'; ]]]
+                              icon:
+                                - width: 44px
+                                - color: |
+                                    [[[ return (entity && entity.state === 'succao') ? '#ffffff' : '#00a99d'; ]]]
+                              name:
+                                - font-size: 15px
+                                - font-weight: bold
+                                - margin-top: 6px
+                      - type: conditional
+                        conditions:
+                          - condition: state
+                            entity: input_select.judite_menu
+                            state: comodos
+                        card:
+                          type: grid
+                          columns: 3
+                          square: false
+                          cards:
+                            - type: custom:button-card
+                              name: Cozinha
+                              icon: mdi:silverware-fork-knife
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 1
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Lavanderia
+                              icon: mdi:washing-machine
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 2
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Quarto de Visitas
+                              icon: mdi:bed-double
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 3
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Hall
+                              icon: mdi:door-open
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 4
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Suíte
+                              icon: mdi:bed
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 5
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Banheiro Suíte
+                              icon: mdi:shower
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 6
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Varanda Suíte
+                              icon: mdi:balcony
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 7
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Banheiro Social
+                              icon: mdi:toilet
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 8
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              name: Sala de TV
+                              icon: mdi:television
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.limpar
+                                data:
+                                  rooms:
+                                    - 9
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                icon:
+                                  - width: 36px
+                      - type: conditional
+                        conditions:
+                          - condition: state
+                            entity: input_select.judite_menu
+                            state: agua
+                        card:
+                          type: grid
+                          columns: 3
+                          square: false
+                          cards:
+                            - type: custom:button-card
+                              entity: select.judite_ajuste_da_caixa_d_agua
+                              name: Baixo
+                              icon: mdi:water-outline
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: cistern
+                                  value: low
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.state === 'low') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              entity: select.judite_ajuste_da_caixa_d_agua
+                              name: Médio
+                              icon: mdi:water
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: cistern
+                                  value: middle
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.state === 'middle') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              entity: select.judite_ajuste_da_caixa_d_agua
+                              name: Alto
+                              icon: mdi:water-plus
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: cistern
+                                  value: high
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.state === 'high') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+                      - type: conditional
+                        conditions:
+                          - condition: state
+                            entity: input_select.judite_menu
+                            state: succao
+                        card:
+                          type: grid
+                          columns: 3
+                          square: false
+                          cards:
+                            - type: custom:button-card
+                              entity: vacuum.judite
+                              name: Suave
+                              icon: mdi:fan-speed-1
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: suction
+                                  value: gentle
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.attributes.fan_speed === 'gentle') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              entity: vacuum.judite
+                              name: Normal
+                              icon: mdi:fan-speed-2
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: suction
+                                  value: normal
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.attributes.fan_speed === 'normal') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+                            - type: custom:button-card
+                              entity: vacuum.judite
+                              name: Forte
+                              icon: mdi:fan-speed-3
+                              show_state: false
+                              tap_action:
+                                action: call-service
+                                service: judite_room_clean.dp
+                                data:
+                                  code: suction
+                                  value: strong
+                              styles:
+                                card:
+                                  - height: 90px
+                                  - border-radius: 16px
+                                  - background: |
+                                      [[[ return (entity && entity.attributes.fan_speed === 'strong') ? '#00a99d' : '#2a2a2a'; ]]]
+                                icon:
+                                  - width: 36px
+            grid_options:
+              columns: 12
+              rows: auto
+    path: home

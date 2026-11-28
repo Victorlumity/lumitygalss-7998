@@ -1,0 +1,40 @@
+APARTAMENTO 401 · HOME ASSISTANT
+
+A aba Geral abre por padrão e reúne todos os cartões dos cinco cômodos,
+incluindo a câmera e a Judite (robô aspirador). Cada cômodo ainda tem sua aba.
+Os cartões de iluminação são quadrados (1:1). O menu em vidro fica no rodapé.
+
+SE JÁ INSTALOU A VERSÃO ANTERIOR
+1. Substitua /config/www/home-glass-nav.js pelo arquivo deste ZIP.
+2. Em Configurações → Painéis → Recursos, atualize a URL do módulo para
+   /local/home-glass-nav.js?v=3.
+3. Renomeie a vista HOME para Apartamento 401 no editor do painel. Em YAML,
+   basta alterar title: HOME para title: Apartamento 401. Não altere o path.
+4. Salve e recarregue. A aba Geral já funciona com a lista de cômodos anterior.
+
+PRIMEIRA INSTALAÇÃO
+1. Faça uma cópia da configuração bruta do painel antes de editar.
+2. Extraia o ZIP e copie home-glass-nav.js para /config/www/home-glass-nav.js.
+   Se a pasta www foi criada agora, reinicie o Home Assistant.
+3. Ative o Modo avançado no seu perfil, se preciso. Abra Configurações →
+   Painéis, use o menu de três pontos → Recursos e adicione:
+     URL: /local/home-glass-nav.js?v=3
+     Tipo: Módulo JavaScript
+   Se já usa recursos gerenciados em YAML, acrescente a mesma URL à lista
+   lovelace.resources com type: module, sem substituir as outras entradas.
+4. No dashboard, abra Editar painel → menu de três pontos → Editor de
+   configuração bruta. Em home-vidro.yaml, copie o item Apartamento 401
+   abaixo de views: e substitua só a vista anterior. Para manter o endereço
+   anterior, reutilize o path que já existia em vez de home.
+   Mantenha as outras vistas e as chaves fora de views:, inclusive
+   button_card_templates (o template luz continua vindo dali).
+5. Salve e recarregue a página. Se usar o app, feche o painel e reabra.
+
+Relógio, clima, botões Master, cartão da câmera, cartões da Judite e os
+outros dispositivos continuam usando as entidades e ações originais.
+Mantenha instalados os recursos já usados pelo seu painel (clock-weather-card,
+button-card, card-mod e vacuum-card), assim como os serviços da Judite.
+Não há HACS adicional para o menu. O módulo não pede token.
+
+Os controles da prévia são simulados. Para desfazer a primeira instalação,
+restaure a configuração anterior e remova o recurso adicionado.
